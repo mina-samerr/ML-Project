@@ -1,16 +1,16 @@
-# 🤖 ML Intelligence Hub
+#  ML Intelligence Hub
 
 One Streamlit app, three machine learning projects:
 
 | # | Project | Task | Data | Models |
 |---|---------|------|------|--------|
-| 01 | 🚗 Used Car Price Prediction | Regression | Tabular | KNN Regressor (final), Linear Regression from scratch (NumPy) |
-| 02 | 🍎 Fruit Image Classification | 5-class classification | Images (64×64 RGB) | Logistic Regression + PCA (final), KNN, Decision Tree, Random Forest, Voting, Stacking, K-Means |
-| 03 | 💬 SMS Spam Detection | Binary classification | Text | Logistic Regression, Linear SVM (TF-IDF) |
+| 01 |  Used Car Price Prediction | Regression | Tabular | KNN Regressor (final), Linear Regression from scratch (NumPy) |
+| 02 |  Fruit Image Classification | 5-class classification | Images (64×64 RGB) | Logistic Regression + PCA (final), KNN, Decision Tree, Random Forest, Voting, Stacking, K-Means |
+| 03 |  SMS Spam Detection | Binary classification | Text | Logistic Regression, Linear SVM (TF-IDF) |
 
 ---
 
-## ✨ Features
+##  Features
 
 - **Car Price Prediction:** enter brand, model, year, mileage, horsepower, engine size, cylinders, fuel, transmission, colors, accident history and clean title, and get an estimated price in dollars.
 - **Fruit Classification:** upload a `jpg` / `png` image and get the predicted fruit, the confidence, and a bar chart of the class probabilities.
@@ -18,7 +18,7 @@ One Streamlit app, three machine learning projects:
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 .
@@ -39,7 +39,7 @@ One Streamlit app, three machine learning projects:
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Clone the repository
 
@@ -78,7 +78,7 @@ nltk
 pillow
 ```
 
-> ⚠️ The `.pkl` / `.joblib` files were saved with a specific scikit-learn version. If you see a version warning or a loading error, install the same scikit-learn version that was used to train the models (check it with `pip show scikit-learn` in the environment where you ran the notebooks).
+> The `.pkl` / `.joblib` files were saved with a specific scikit-learn version. If you see a version warning or a loading error, install the same scikit-learn version that was used to train the models (check it with `pip show scikit-learn` in the environment where you ran the notebooks).
 
 ### 4. Run the app
 
@@ -90,9 +90,9 @@ The app opens at `http://localhost:8501`. The NLTK stop-words list is downloaded
 
 ---
 
-## 📊 Projects in Detail
+##  Projects in Detail
 
-### 🚗 Part A – Used Car Price Prediction
+###  Part A – Used Car Price Prediction
 
 - **Dataset:** [Used Car Price Prediction (Kaggle)](https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset) – 4,009 cars, 12 columns.
 - **Preprocessing:** price and mileage converted to numbers; HP, engine size and cylinders extracted from the engine text; transmission grouped into 4 categories; `age = 2026 − model_year`; median / most-frequent imputation, scaling, and one-hot encoding (**104 features** after the pipeline).
@@ -107,7 +107,7 @@ The app opens at `http://localhost:8501`. The NLTK stop-words list is downloaded
 
 The low R² on the full test set is caused by a few extremely expensive cars; for cars up to $300K, KNN reaches R² = 0.68.
 
-### 🍎 Part B – Fruit Image Classification
+###  Part B – Fruit Image Classification
 
 - **Dataset:** [Fruits-360](https://www.kaggle.com/datasets/moltean/fruits) – 5 classes: Apple Red 1, Avocado 1, Orange 1, Strawberry 1, Watermelon 1 (2,365 training and 788 test images).
 - **Preprocessing:** RGB → resize to 64×64 → divide by 255 → flatten (12,288 features) → **PCA to 100 components** (≈ 95.9% variance).
@@ -123,7 +123,7 @@ The low R² on the full test set is caused by a few extremely expensive cars; fo
 | Decision Tree (depth 6) | 0.9251 |
 | K-Means (mapped to labels) | 0.5647 (silhouette 0.339) |
 
-### 💬 Part C – SMS Spam Detection
+###  Part C – SMS Spam Detection
 
 - **Dataset:** [SMS Spam Collection](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset) – 5,572 messages, 5,169 after removing duplicates.
 - **Preprocessing:** lowercase, remove HTML tags and non-letters, remove stop words → **TF-IDF (6,758 features)**.
@@ -136,13 +136,13 @@ The low R² on the full test set is caused by a few extremely expensive cars; fo
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 Python · Streamlit · scikit-learn · pandas · NumPy · NLTK · Pillow · joblib
 
 ---
 
-## 🔁 Retraining the Models
+##  Retraining the Models
 
 Open the notebooks, run all cells, and replace the saved model files next to `app.py`:
 
