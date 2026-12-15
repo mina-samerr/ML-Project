@@ -52,6 +52,8 @@ def load_models():
 
     svm = joblib.load(BASE / "spam_svm_model.pkl")
     lr = joblib.load(BASE / "spam_lr_model.pkl")
+    if not hasattr(lr, "multi_class"):
+        lr.multi_class = "auto"
     vectorizer = joblib.load(BASE / "tfidf_vectorizer.pkl")
 
     return car, fruits, svm, lr, vectorizer
